@@ -71,6 +71,14 @@ BetterNCMFix/
 Get-FileHash ".\BetterNCMFix-1.1.0.plugin" -Algorithm SHA256
 ```
 
+## 开源许可证
+
+本项目采用 [GNU General Public License v3.0 or later](https://www.gnu.org/licenses/gpl-3.0.html)（`GPL-3.0-or-later`），与 BetterNCM 上游及顶栏布局参考主题保持一致。完整许可证文本见仓库根目录的 `LICENSE`。
+
+在遵守许可证的前提下，你可以使用、研究、修改和再分发本项目；再分发修改版时，需要保留许可证与版权声明，并以相同许可证提供对应源代码。
+
+`vendor/fflate.js` 是独立的第三方组件，继续遵循其 `vendor/LICENSE` 中的 MIT 许可证。
+
 ## 参考与第三方组件
 
 - [BetterNCM / Chromatic](https://github.com/std-microblock/chromatic/tree/v2)
