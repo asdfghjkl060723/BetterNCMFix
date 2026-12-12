@@ -2,7 +2,6 @@
 
 一个用于修复 BetterNCM 部分界面与插件管理问题的网易云音乐插件。
 
-当前版本：**1.1.0**
 
 ## 修复内容
 
@@ -20,8 +19,8 @@
 
 ## 下载与安装
 
-1. 前往 [Releases](https://github.com/asdfghjkl060723/BetterNCMFix/releases) 下载最新版本的 `BetterNCMFix-1.1.0.plugin`。
-2. 在 BetterNCM 插件管理器中选择本地安装或导入插件，并选择下载的 `.plugin` 文件。
+1. 前往 [Releases](https://github.com/asdfghjkl060723/BetterNCMFix/releases) 下载最新版本的 `BetterNCMFix.plugin`。
+2. 把下载的文件放至 BetterNCM 的 plugin 文件夹
 3. 安装后重载插件。若其他主题或插件也修改了顶栏，可重新加载插件或重启网易云音乐，让布局重新应用。
 
 本插件声明 `require_restart: false`，正常情况下不需要为了安装本插件而重启整个网易云音乐。
@@ -39,13 +38,6 @@
 
 不同主题对顶栏的修改方式可能不同。如果同时启用多个会重排顶栏的主题或插件，仍可能出现样式冲突。
 
-## 注意事项
-
-- 清理逻辑只针对 BetterNCM `plugins` 目录中的 `.plugin` 安装包，不会清理开发模式插件目录。
-- 本插件不会替换 `msimg32.dll`，也不会修改 BetterNCM 数据目录的位置。
-- 本插件与 **Chromatic Runtime Fix** 原生运行库补丁是两个独立项目。`plugins_runtime` 文件占用导致的原生层崩溃不能通过本 JS 插件解决。
-- 如果卸载时文件被其他进程占用，请先关闭占用该插件的网易云进程，再检查残留安装包。
-
 ## 项目文件
 
 ```text
@@ -56,19 +48,6 @@ BetterNCMFix/
 └── vendor/
     ├── fflate.js         # 读取插件 ZIP / manifest 所需依赖
     └── LICENSE           # fflate 许可证
-```
-
-## Release 文件校验
-
-`BetterNCMFix-1.1.0.plugin`：
-
-- 文件大小：`20066` 字节
-- SHA256：`0ab6eaa7ca921f128d814b80964822d3c60cbd1183b1f3929cfe39e4b45627d6`
-
-可以使用 PowerShell 核对下载文件：
-
-```powershell
-Get-FileHash ".\BetterNCMFix-1.1.0.plugin" -Algorithm SHA256
 ```
 
 ## 参考与第三方组件
