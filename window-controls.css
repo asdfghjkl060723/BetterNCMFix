@@ -1,0 +1,204 @@
+/* BetterNCM Fix：让原生窗口控制区始终位于顶栏最右侧。 */
+header.g-hd.bncm-fix-window-controls-host,
+.g-hd.bncm-fix-window-controls-host {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.m-winctrl.bncm-fix-window-controls {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: 10000 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    margin: 0 !important;
+    transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    -webkit-app-region: no-drag !important;
+}
+
+.m-winctrl.bncm-fix-window-controls > *,
+.m-winctrl.bncm-fix-window-controls .icn,
+.m-winctrl.bncm-fix-window-controls .cls {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    -webkit-app-region: no-drag !important;
+}
+
+/* 给用户、设置和插件图标预留空间，避免与原生窗口按钮重叠。 */
+header.g-hd .m-tool {
+    min-width: 0 !important;
+    margin-right: var(--bncm-fix-controls-width, 144px) !important;
+}
+
+/* NCMv3：参考 Material You 的顶栏重排，不搬移 React 管理的原生节点。 */
+#page_pc_main_nav.bncm-fix-v3-nav {
+    box-sizing: border-box !important;
+    padding-right: 40px !important;
+    overflow: visible !important;
+}
+
+#page_pc_main_nav [class*="HeaderRow_"] {
+    grid-template-columns: 32px 8px minmax(120px, 258px) 8px 36px 20px auto 20px min-content !important;
+    min-width: 0 !important;
+}
+
+/* 图标区采用行内弹性布局，禁止窗口控制组被弹性压缩。 */
+#page_pc_main_nav [class*="IconBar_"] {
+    width: auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 14px !important;
+}
+
+#page_pc_main_nav [class*="MiniModeIconBar_"] {
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+#page_pc_main_nav .cmd-icon,
+#page_pc_main_nav [title="BetterNCM"] {
+    box-sizing: border-box !important;
+    position: static !important;
+    display: inline-flex !important;
+    flex: 0 0 20px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 !important;
+    font-size: 20px !important;
+}
+
+#page_pc_main_nav .cmd-icon svg,
+#page_pc_main_nav [title="BetterNCM"] svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+#page_pc_main_nav div[class*="BadgeWrapper_"] {
+    display: inline-flex !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+}
+
+#page_pc_main_nav [class*="Divider_"] {
+    height: 14px !important;
+    margin: 0 14px !important;
+    flex-shrink: 0 !important;
+}
+
+#page_pc_main_nav [class*="WindowOpBarContainer_"],
+#page_pc_main_nav .bncm-fix-v3-window-controls {
+    position: static !important;
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    justify-self: end !important;
+    gap: 12px !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    margin: 0 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    -webkit-app-region: no-drag !important;
+}
+
+#page_pc_main_nav [class*="WindowOpBarContainer_"] > *,
+#page_pc_main_nav .bncm-fix-v3-window-controls > * {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    -webkit-app-region: no-drag !important;
+}
+
+/* BetterNCM 插件设置页。 */
+.bncm-fix-settings {
+    box-sizing: border-box;
+    max-width: 720px;
+    padding: 18px;
+    color: var(--text-primary, inherit);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.bncm-fix-settings h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.bncm-fix-settings p {
+    margin: 8px 0;
+    opacity: .82;
+}
+
+.bncm-fix-settings button {
+    margin: 10px 8px 10px 0;
+    padding: 7px 14px;
+    border: 1px solid rgba(127, 127, 127, .35);
+    border-radius: 7px;
+    color: inherit;
+    background: rgba(127, 127, 127, .1);
+    cursor: pointer;
+}
+
+.bncm-fix-settings button:disabled {
+    cursor: wait;
+    opacity: .55;
+}
+
+.bncm-fix-settings pre {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 12px;
+    overflow: auto;
+    border-radius: 7px;
+    background: rgba(127, 127, 127, .1);
+    white-space: pre-wrap;
+    word-break: break-all;
+}
